@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf8f3" id="meta-theme-color" />
+  <meta name="description" content="React NeuroLab — прискорене вивчення React 19 на основі 7 наукових книг про пам’ять: SM-2 інтервальні картки, Метод Фейнмана, Палац пам’яті, Dual Coding, Interleaving, Помодоро та жива JSX-практика." />
+  <title>React NeuroLab — Швидке вивчення React 19 за наукою пам’яті</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#studio-main">Перейти до робочої області</a>
+
+  <div class="app-shell">
+    <!-- ==================== LEFT EDITORIAL STUDIO RAIL ==================== -->
+    <aside class="studio-sidebar" aria-label="Навігація та фокус-таймер">
+      <div class="sidebar-brand">
+        <div class="react-orbit-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="3.4" fill="currentColor" />
+            <ellipse cx="20" cy="20" rx="15" ry="6.2" stroke="currentColor" stroke-width="1.8" />
+            <ellipse cx="20" cy="20" rx="15" ry="6.2" stroke="currentColor" stroke-width="1.8" transform="rotate(60 20 20)" />
+            <ellipse cx="20" cy="20" rx="15" ry="6.2" stroke="currentColor" stroke-width="1.8" transform="rotate(120 20 20)" />
+          </svg>
+        </div>
+        <div>
+          <strong class="brand-name">React NeuroLab</strong>
+          <span class="brand-tag">Вчимо React 19 × Наука пам’яті</span>
+        </div>
+      </div>
+
+      <!-- Focused vs Diffuse Mode Pomodoro Widget (Barbara Oakley — A Mind for Numbers) -->
+      <section class="pomo-card" aria-label="Таймер Фокус і Розсіяний режим">
+        <div class="pomo-top">
+          <span class="pomo-mode-badge" id="pomo-mode-label">Фокус · 25 хв</span>
+          <div class="pomo-mode-switch">
+            <button type="button" class="pomo-chip active" id="pomo-btn-focus" data-pomo="focus">Фокус</button>
+            <button type="button" class="pomo-chip" id="pomo-btn-diffuse" data-pomo="diffuse">Відпочинок</button>
+          </div>
+        </div>
+        <div class="pomo-clock-row">
+          <strong class="pomo-time" id="pomo-time-display">25:00</strong>
+          <div class="pomo-controls">
+            <button type="button" class="pomo-action-btn" id="pomo-toggle-btn">Старт</button>
+            <button type="button" class="pomo-reset-btn" id="pomo-reset-btn" title="Скинути таймер" aria-label="Скинути таймер">↺</button>
+          </div>
+        </div>
+        <div class="pomo-bar-track">
+          <div class="pomo-bar-fill" id="pomo-bar-fill"></div>
+        </div>
+        <p class="pomo-tip" id="pomo-tip">Чергуй 25 хв фокусу і 5 хв перерви — мозок формує нейронні зв’язки саме під час відпочинку.</p>
+      </section>
+
+      <!-- Studio Navigation -->
+      <nav class="rail-nav" role="tablist" aria-label="Студії навчання">
+        <button type="button" class="rail-item active" role="tab" aria-selected="true" data-tab="roadmap">
+          <span class="rail-icon" aria-hidden="true">🗺️</span>
+          <span class="rail-label">Шлях + Схеми</span>
+          <span class="rail-badge" id="badge-roadmap">0/12</span>
+        </button>
+        <button type="button" class="rail-item" role="tab" aria-selected="false" data-tab="srs">
+          <span class="rail-icon" aria-hidden="true">🃏</span>
+          <span class="rail-label">Картки (SM-2)</span>
+          <span class="rail-badge rail-badge-hot" id="badge-srs">36</span>
+        </button>
+        <button type="button" class="rail-item" role="tab" aria-selected="false" data-tab="feynman">
+          <span class="rail-icon" aria-hidden="true">🧠</span>
+          <span class="rail-label">Метод Фейнмана</span>
+          <span class="rail-badge" id="badge-feynman">0/12</span>
+        </button>
+        <button type="button" class="rail-item" role="tab" aria-selected="false" data-tab="palace">
+          <span class="rail-icon" aria-hidden="true">🏛️</span>
+          <span class="rail-label">Палац пам’яті</span>
+          <span class="rail-badge" id="badge-palace">0/6</span>
+        </button>
+        <button type="button" class="rail-item" role="tab" aria-selected="false" data-tab="interleave">
+          <span class="rail-icon" aria-hidden="true">⚡</span>
+          <span class="rail-label">Мікс-тренажер</span>
+          <span class="rail-badge" id="badge-interleave">0/30</span>
+        </button>
+        <button type="button" class="rail-item" role="tab" aria-selected="false" data-tab="practice">
+          <span class="rail-icon" aria-hidden="true">💻</span>
+          <span class="rail-label">Жива Практика</span>
+          <span class="rail-badge" id="badge-practice">0/12</span>
+        </button>
+        <button type="button" class="rail-item" role="tab" aria-selected="false" data-tab="books">
+          <span class="rail-icon" aria-hidden="true">📚</span>
+          <span class="rail-label">Книги + 14 днів</span>
+          <span class="rail-badge" id="badge-sprint">0/14</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer Utilities -->
+      <div class="sidebar-footer">
+        <button type="button" class="util-btn" id="theme-toggle-btn" title="Перемкнути світлу / темну тему">
+          <span id="theme-toggle-label">Темна тема</span>
+        </button>
+        <div class="util-row">
+          <button type="button" class="util-btn util-btn-sm" id="export-btn">Експорт</button>
+          <label class="util-btn util-btn-sm util-file-btn">
+            Імпорт
+            <input type="file" id="import-input" accept="application/json" hidden />
+          </label>
+          <button type="button" class="util-btn util-btn-sm util-btn-danger" id="reset-btn" title="Скинути прогрес">Скинути</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MOBILE TOP HEADER ==================== -->
+    <header class="mobile-top-bar">
+      <div class="mobile-brand">
+        <span class="mobile-atom" aria-hidden="true">⚛</span>
+        <strong>React NeuroLab</strong>
+      </div>
+      <div class="mobile-top-actions">
+        <button type="button" class="mobile-pomo-pill" id="mobile-pomo-pill" title="Запустити або зупинити фокус-таймер">
+          ⏱ <span id="mobile-pomo-time">25:00</span>
+        </button>
+        <button type="button" class="mobile-icon-btn" id="mobile-theme-btn" aria-label="Перемкнути тему">◐</button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN LEARNING STUDIO ==================== -->
+    <main id="studio-main" class="studio-main">
+      <!-- Top Cognitive Progress Strip -->
+      <section class="neuro-metrics-bar" aria-label="Показники засвоєння">
+        <div class="neuro-stat">
+          <span class="neuro-stat-label">Серія днів</span>
+          <strong id="stat-streak">0 дн.</strong>
+        </div>
+        <div class="neuro-stat">
+          <span class="neuro-stat-label">Індекс пам’яті (SRS)</span>
+          <strong id="stat-retention">0%</strong>
+        </div>
+        <div class="neuro-stat">
+          <span class="neuro-stat-label">У фокусі</span>
+          <strong id="stat-focus-min">0 хв</strong>
+        </div>
+        <div class="neuro-stat neuro-stat-accent">
+          <span class="neuro-stat-label">Досвід (XP)</span>
+          <strong id="stat-xp">0 XP</strong>
+        </div>
+      </section>
+
+      <!-- ==================== STUDIO 1: ROADMAP + DUAL CODING ==================== -->
+      <section class="studio-panel active" id="panel-roadmap" role="tabpanel" aria-label="Шлях навчання та візуальні схеми">
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill">Chunking · Dual Coding · Elaborative Interrogation</span>
+            <h1>Швидкий шлях до React 19</h1>
+            <p class="studio-lead">
+              Замість довгих нудних лекцій кожна тема розбита на компактний «чанк» (8–12 хв) зі <strong>схемою в пам’яті</strong>, живим кодом, питанням «Чому це так?» та типовою пасткою.
+            </p>
+          </div>
+          <div class="hero-quick-actions">
+            <button type="button" class="btn-tactile btn-coral" data-jump="srs">Повторити картки (<span id="hero-due-count">36</span>)</button>
+            <button type="button" class="btn-tactile btn-outline" data-jump="practice">Писати JSX зараз →</button>
+          </div>
+        </div>
+
+        <div class="phase-filters" id="roadmap-phase-filters" role="group" aria-label="Фільтр фаз React"></div>
+
+        <div class="roadmap-layout">
+          <div class="chunk-list" id="roadmap-chunk-list" aria-label="Список модулів React"></div>
+          <article class="paper-card lesson-reader" id="lesson-reader"></article>
+        </div>
+      </section>
+
+      <!-- ==================== STUDIO 2: SM-2 SPACED REPETITION ==================== -->
+      <section class="studio-panel" id="panel-srs" role="tabpanel" aria-label="Інтервальні картки SM-2" hidden>
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill method-pill-teal">Make It Stick · Крива забування Еббінгауза · Алгоритм SM-2</span>
+            <h1>Інтервальні картки (Spaced Repetition)</h1>
+            <p class="studio-lead">
+              Алгоритм <strong>SM-2</strong> (як у Anki) показує кожне правило React рівно в той момент, коли мозок починає його забувати. Спочатку згадай відповідь подумки, потім переверни картку (<kbd>Пробіл</kbd>) і чесно оціни складність (<kbd>1</kbd>–<kbd>4</kbd>).
+            </p>
+          </div>
+          <div class="srs-kpi-group">
+            <div class="srs-kpi"><span class="muted-xs">На сьогодні</span><strong id="srs-due-num">36</strong></div>
+            <div class="srs-kpi"><span class="muted-xs">У процесі</span><strong id="srs-learning-num">0</strong></div>
+            <div class="srs-kpi"><span class="muted-xs">У довгій пам’яті</span><strong id="srs-mastered-num">0</strong></div>
+          </div>
+        </div>
+
+        <div class="srs-stage">
+          <div class="srs-card-scene" id="srs-card-scene">
+            <div class="srs-flip-card" id="srs-flip-card" tabindex="0" role="button" aria-label="Перевернути картку">
+              <div class="srs-face srs-front">
+                <div class="srs-face-top">
+                  <span class="pill-soft" id="srs-card-topic">Фундамент</span>
+                  <span class="muted-xs" id="srs-card-meta">Нова картка</span>
+                </div>
+                <h2 class="srs-question" id="srs-card-front">Завантаження картки...</h2>
+                <span class="srs-flip-hint">Натисніть на картку або <kbd>Пробіл</kbd>, щоб перевірити себе</span>
+              </div>
+              <div class="srs-face srs-back">
+                <div class="srs-face-top">
+                  <span class="pill-soft pill-teal">Точна відповідь</span>
+                  <span class="muted-xs" id="srs-card-back-topic">Фундамент</span>
+                </div>
+                <p class="srs-answer" id="srs-card-back"></p>
+                <span class="srs-flip-hint">Оцініть, наскільки легко ви це згадали:</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="srs-done-box paper-card" id="srs-done-box" hidden>
+            <h2>Усі картки на сьогодні повторено! 🎉</h2>
+            <p>Ваш мозок закріпив сьогоднішню порцію React 19. Нові інтервали заплановано автоматично, або ви можете потренувати всю колоду достроково.</p>
+            <button type="button" class="btn-tactile btn-coral" id="srs-practice-all-btn">Потренувати всю колоду ще раз</button>
+          </div>
+
+          <div class="srs-rating-bar" id="srs-rating-bar">
+            <button type="button" class="rate-btn rate-again" data-rate="1">
+              <strong>1 · Знову</strong>
+              <small id="rate-hint-1">10 хв</small>
+            </button>
+            <button type="button" class="rate-btn rate-hard" data-rate="2">
+              <strong>2 · Важко</strong>
+              <small id="rate-hint-2">1 день</small>
+            </button>
+            <button type="button" class="rate-btn rate-good" data-rate="3">
+              <strong>3 · Добре</strong>
+              <small id="rate-hint-3">1 день</small>
+            </button>
+            <button type="button" class="rate-btn rate-easy" data-rate="4">
+              <strong>4 · Легко</strong>
+              <small id="rate-hint-4">4 дні</small>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STUDIO 3: FEYNMAN TECHNIQUE ==================== -->
+      <section class="studio-panel" id="panel-feynman" role="tabpanel" aria-label="Студія Методу Фейнмана" hidden>
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill method-pill-ochre">Метод Річарда Фейнмана · Самопояснення без жаргону</span>
+            <h1>Поясни просто — і зрозумієш назавжди</h1>
+            <p class="studio-lead">
+              «Якщо ти не можеш пояснити тему просто, ти її ще не зрозумів». Напишіть пояснення своїми словами, не підглядаючи — аналізатор миттєво покаже, які ключові опори ви розкрили, а де лишилася прогалина.
+            </p>
+          </div>
+        </div>
+
+        <div class="feynman-layout">
+          <div class="feynman-topic-list" id="feynman-topic-list" aria-label="Теми Фейнмана"></div>
+
+          <article class="paper-card feynman-workspace">
+            <div class="feynman-head">
+              <span class="pill-soft" id="feynman-level-badge">База</span>
+              <span class="feynman-best-score" id="feynman-best-score">Найкращий результат: —</span>
+            </div>
+            <h2 id="feynman-topic-title">Оберіть тему</h2>
+            <p class="feynman-prompt" id="feynman-topic-prompt"></p>
+
+            <label class="field-label" for="feynman-textarea">Ваше пояснення своїми словами (2–5 простих речень):</label>
+            <textarea
+              id="feynman-textarea"
+              class="feynman-textarea"
+              rows="6"
+              placeholder="Поясніть так, ніби розповідаєте другу, який щойно почав вчити програмування..."
+            ></textarea>
+
+            <div class="feynman-actions">
+              <button type="button" class="btn-tactile btn-coral" id="feynman-analyze-btn">Перевірити прогалини</button>
+              <button type="button" class="btn-tactile btn-outline" id="feynman-reveal-btn">Показати еталон Фейнмана</button>
+            </div>
+
+            <div class="feynman-report" id="feynman-report" hidden>
+              <div class="feynman-score-row">
+                <strong class="feynman-score-big" id="feynman-score-num">0%</strong>
+                <p id="feynman-verdict"></p>
+              </div>
+              <div class="feynman-concepts-grid">
+                <div>
+                  <h4 class="text-teal">✓ Розкриті ідеї</h4>
+                  <ul class="concept-list" id="feynman-matched-list"></ul>
+                </div>
+                <div>
+                  <h4 class="text-coral">○ Прогалини (додай у пояснення)</h4>
+                  <ul class="concept-list" id="feynman-missed-list"></ul>
+                </div>
+              </div>
+              <p class="jargon-note" id="feynman-jargon-note" hidden></p>
+            </div>
+
+            <div class="feynman-model-box" id="feynman-model-box" hidden>
+              <h4>Еталонне пояснення «як для 12-річного»:</h4>
+              <p id="feynman-model-text"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== STUDIO 4: MEMORY PALACE (METHOD OF LOCI) ==================== -->
+      <section class="studio-panel" id="panel-palace" role="tabpanel" aria-label="Палац пам’яті React" hidden>
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill method-pill-ochre">Moonwalking with Einstein · Метод Локусів (Просторова пам’ять)</span>
+            <h1>6-кімнатний Палац пам’яті React</h1>
+            <p class="studio-lead">
+              Пройдіть знайомими кімнатами квартири: кожна кімната зберігає яскравий образ для ключових концепцій React 19. Закрийте очі на 10 секунд, уявіть предмет — і пройдіть тест кімнати, щоб закріпити маршрут!
+            </p>
+          </div>
+        </div>
+
+        <div class="palace-floorplan" id="palace-floorplan" aria-label="План кімнат Палацу пам’яті"></div>
+
+        <article class="paper-card palace-detail" id="palace-detail"></article>
+      </section>
+
+      <!-- ==================== STUDIO 5: INTERLEAVING + ACTIVE RECALL ==================== -->
+      <section class="studio-panel" id="panel-interleave" role="tabpanel" aria-label="Мікс-тренажер Interleaving" hidden>
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill">Make It Stick · Interleaving + Metacognitive Calibration</span>
+            <h1>Мікс-тренажер (Перемішування тем)</h1>
+            <p class="studio-lead">
+              Замість зубріння однієї теми поспіль тренажер навмисно перемішує <strong>пошук багів, передбачення рендера, вибір хуків і React 19</strong> — саме це тренує мозок обирати правильний інструмент у реальному проєкті.
+            </p>
+          </div>
+          <div class="drill-mode-group">
+            <button type="button" class="pill-btn active" data-drill-filter="mix">Розумний мікс (30)</button>
+            <button type="button" class="pill-btn" data-drill-filter="react-19">Фокус React 19</button>
+            <button type="button" class="pill-btn" data-drill-filter="mistakes">Мої помилки (<span id="drill-mistakes-cnt">0</span>)</button>
+          </div>
+        </div>
+
+        <article class="paper-card drill-card" id="drill-card">
+          <div class="drill-top-row">
+            <div class="drill-badges">
+              <span class="pill-soft" id="drill-type-badge">Знайди баг</span>
+              <span class="pill-soft pill-teal" id="drill-topic-badge">State</span>
+            </div>
+            <span class="muted-xs" id="drill-progress-text">Опановано: 0 / 30</span>
+          </div>
+
+          <h2 class="drill-question" id="drill-question">Завантаження...</h2>
+          <pre class="studio-code-block" id="drill-code" hidden><code></code></pre>
+
+          <div class="confidence-strip" id="confidence-strip">
+            <span>Наскільки ти впевнений перед відповіддю?</span>
+            <div class="confidence-btns">
+              <button type="button" class="conf-btn active" data-conf="sure">Впевнений</button>
+              <button type="button" class="conf-btn" data-conf="guess">Сумніваюсь</button>
+            </div>
+          </div>
+
+          <div class="drill-options" id="drill-options"></div>
+
+          <div class="drill-feedback" id="drill-feedback" hidden>
+            <div class="drill-fb-head" id="drill-fb-head"></div>
+            <p id="drill-fb-text"></p>
+            <button type="button" class="btn-tactile btn-coral" id="drill-next-btn">Наступне змішане питання →</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== STUDIO 6: BLANK-PAGE LIVE REACT PRACTICE ==================== -->
+      <section class="studio-panel" id="panel-practice" role="tabpanel" aria-label="Жива JSX-Практика" hidden>
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill method-pill-teal">Ultralearning Directness · Blank-Page Coding · Live React 19 Runtime</span>
+            <h1>Жива Практика: Пиши React-компоненти з нуля</h1>
+            <p class="studio-lead">
+              Реальний JSX-редактор із живим інтерактивним прев’ю (можна клікати кнопки і вводити текст!) та автоматичними тестами поведінки — працює миттєво й повністю локально.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-selector-bar" id="lab-selector-bar" aria-label="Вибір практичної лаби"></div>
+
+        <article class="paper-card lab-brief">
+          <div class="lab-brief-top">
+            <span class="pill-soft" id="lab-phase-badge">Фаза 1</span>
+            <span class="pill-soft pill-teal" id="lab-method-badge">Directness</span>
+          </div>
+          <h2 id="lab-title">Завантаження лаби...</h2>
+          <p id="lab-desc"></p>
+        </article>
+
+        <div class="lab-workspace">
+          <div class="paper-card lab-editor-card">
+            <div class="lab-pane-head">
+              <span class="mono-title">Component.jsx</span>
+              <div class="lab-head-actions">
+                <button type="button" class="mini-btn" id="lab-run-btn">▶ Прев’ю</button>
+                <button type="button" class="mini-btn" id="lab-hint-btn">Підказка</button>
+                <button type="button" class="mini-btn" id="lab-reset-btn">Скинути</button>
+                <button type="button" class="mini-btn" id="lab-solution-btn">Зразок</button>
+              </div>
+            </div>
+
+            <div class="lab-hint-box" id="lab-hint-box" hidden></div>
+
+            <div class="jsx-snip-bar" id="jsx-snip-bar" aria-label="Швидка вставка React-конструкцій">
+              <button type="button" class="jsx-snip" data-ins="useState()">useState</button>
+              <button type="button" class="jsx-snip" data-ins="useEffect(() => {\n  \n}, [])">useEffect</button>
+              <button type="button" class="jsx-snip" data-ins="useRef(null)">useRef</button>
+              <button type="button" class="jsx-snip" data-ins="useReducer(reducer, init)">useReducer</button>
+              <button type="button" class="jsx-snip" data-ins="useMemo(() => , [])">useMemo</button>
+              <button type="button" class="jsx-snip" data-ins="useActionState(async (prev, fd) => , '')">useActionState</button>
+              <button type="button" class="jsx-snip" data-ins="onClick={() => }">onClick</button>
+            </div>
+
+            <textarea
+              id="lab-editor"
+              class="lab-editor"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              aria-label="Редактор React JSX коду"
+            ></textarea>
+
+            <div class="lab-editor-foot">
+              <span class="muted-xs">Ctrl+Enter — перевірити · Клікайте у живому прев’ю праворуч</span>
+              <button type="button" class="btn-tactile btn-coral" id="lab-check-btn">Перевірити компонент (+30 XP)</button>
+            </div>
+          </div>
+
+          <div class="lab-right-col">
+            <div class="paper-card lab-preview-card">
+              <div class="lab-pane-head">
+                <span class="mono-title">Живий інтерактивний компонент</span>
+                <span class="live-dot-label"><i class="live-dot"></i> Live React 19</span>
+              </div>
+              <div class="live-preview-stage" id="lab-live-preview"></div>
+            </div>
+
+            <div class="paper-card lab-checks-card">
+              <div class="lab-pane-head">
+                <span class="mono-title">Автотести поведінки</span>
+                <strong class="checks-counter" id="lab-checks-counter">0 / 0</strong>
+              </div>
+              <ul class="lab-checks-list" id="lab-checks-list"></ul>
+              <div class="lab-pass-banner" id="lab-pass-banner" hidden>
+                <strong>Лабу пройдено! 🎉</strong>
+                <button type="button" class="btn-tactile btn-teal" id="lab-next-btn">Наступна лаба →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STUDIO 7: MEMORY BOOKS & 14-DAY SPRINT ==================== -->
+      <section class="studio-panel" id="panel-books" role="tabpanel" aria-label="Наука пам’яті та 14-денний спринт" hidden>
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill method-pill-ochre">7 найкращих книг із нейробіології, пам’яті та швидкого навчання</span>
+            <h1>Науковий фундамент цього сайту</h1>
+            <p class="studio-lead">
+              Кожен інструмент у <strong>React NeuroLab</strong> взято з перевірених досліджень пам’яті. Натисніть кнопку на будь-якій книзі, щоб одразу застосувати її метод на практиці.
+            </p>
+          </div>
+        </div>
+
+        <div class="books-grid" id="books-grid"></div>
+
+        <section class="paper-card sprint-section">
+          <div class="sprint-head">
+            <div>
+              <span class="method-pill method-pill-teal">Atomic Habits + Ultralearning</span>
+              <h2>14-денний план швидкого вивчення React 19</h2>
+              <p class="muted-text">Виконуйте по 1 дню (45–60 хв у режимі 2× Помодоро), відмічайте галочкою — за 2 тижні ви впевнено володітимете React 19.</p>
+            </div>
+            <strong class="sprint-progress-pill" id="sprint-progress-pill">0 / 14 днів</strong>
+          </div>
+          <div class="sprint-list" id="sprint-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="mobile-dock" aria-label="Мобільна навігація">
+    <button type="button" class="dock-btn active" data-tab="roadmap"><span>🗺️</span><small>Шлях</small></button>
+    <button type="button" class="dock-btn" data-tab="srs"><span>🃏</span><small>Картки</small></button>
+    <button type="button" class="dock-btn" data-tab="feynman"><span>🧠</span><small>Фейнман</small></button>
+    <button type="button" class="dock-btn" data-tab="palace"><span>🏛️</span><small>Палац</small></button>
+    <button type="button" class="dock-btn" data-tab="interleave"><span>⚡</span><small>Мікс</small></button>
+    <button type="button" class="dock-btn" data-tab="practice"><span>💻</span><small>Код</small></button>
+    <button type="button" class="dock-btn" data-tab="books"><span>📚</span><small>Книги</small></button>
+  </nav>
+
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script defer src="js/books-data.js"></script>
+  <script defer src="js/lessons-data.js"></script>
+  <script defer src="js/srs-data.js"></script>
+  <script defer src="js/react-sandbox.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
